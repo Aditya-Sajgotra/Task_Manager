@@ -59,4 +59,26 @@ def test_markCompleteEmptyError(sample_file):
     sample_file.write_text("")
     with pytest.raises(EOFError):
         logic.markComplete(sample_file,"bath")
+
+@pytest.mark.parametrize("file_content, task, result",[("bath,Incomplete\n","bath",""),("bath,Complete\n","bath","")])
+def test_deleteTask(sample_file,file_content,task,result):
+    sample_file.write_text(file_content)
+    logic.deleteTask(sample_file,task)
+    data = sample_file.read_text()
+    assert data == result
     
+def test_deleteTaskValueError(sample_file):
+    sample_file.write_text("")
+    with pytest.raises(ValueError):
+        logic.deleteTask(sample_file, 1234)
+    with pytest.raises(ValueError):
+        logic.deleteTask(sample_file, "1234")
+    with pytest.raises(ValueError):
+        logic.deleteTask(sample_file, "")
+    with pytest.raises(ValueError):
+        logic.deleteTask(sample_file, "    ")
+
+def test_deleteTaskKeyError(sample_file):
+    sample_file.write_text("Bath,Incomplete\n")
+    with pytest.raises(KeyError):
+        logic.deleteTask(sample_file,"eat")
