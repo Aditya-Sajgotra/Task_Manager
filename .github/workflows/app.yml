@@ -1,0 +1,19 @@
+name : Task-Manager
+
+on: [push]
+
+jobs: 
+  test: 
+    runs-on : ubuntu-latest
+    steps : 
+      - name : code-copy
+        uses : actions/checkout@v4
+      
+      - name : install
+        run : make install
+      
+      - name : lint
+        run : make lint
+      
+      - name : test
+        run : make test
